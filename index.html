@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Colegio Trilingüe Efren Pazzi Mezquida — CRM</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "charts": "./charts.js",
+      "app": "./app.js",
+      "ai": "./ai.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <section id="splash" class="splash">
+    <div class="splash-card slide-in">
+      <img src="Copilot_20250923_223351.png" alt="Colegio Trilingüe Efren Pazzi Mezquida" class="splash-logo" />
+      <h1 class="splash-title">Colegio Trilingüe Efren Pazzi Mezquida</h1>
+      <p class="splash-subtitle">CRM Escolar Profesional</p>
+      <div class="loader">
+        <span class="loader-bar"></span>
+        <span class="loader-bar"></span>
+        <span class="loader-bar"></span>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <button id="toggleSidebar" class="icon-btn" aria-label="Toggle sidebar"><i data-feather="menu"></i></button>
+        <img src="456622634_988979069691056_2223863204690138543_n.jpg" alt="Logo" class="mini-logo" />
+      </div>
+      <nav class="nav">
+        <a href="#/dashboard" class="nav-item" aria-label="Inicio"><i data-feather="home"></i><span>Inicio</span></a>
+        <a href="#/alumnos" class="nav-item" aria-label="Alumnos"><i data-feather="graduation-cap"></i><span>Alumnos</span></a>
+        <a href="#/docentes" class="nav-item" aria-label="Docentes"><i data-feather="briefcase"></i><span>Docentes</span></a>
+        <a href="#/control" class="nav-item" aria-label="Control Escolar"><i data-feather="check-square"></i><span>Control Escolar</span></a>
+        <a href="#/ai" class="nav-item" aria-label="ASISTENTE AI"><i data-feather="navigation"></i><span>ASISTENTE AI</span></a>
+        <a href="#/ajustes" class="nav-item" aria-label="Ajustes"><i data-feather="settings"></i><span>Ajustes</span></a>
+      </nav>
+    </aside>
+
+    <main id="main" class="main">
+      <header class="topbar">
+        <h2 id="viewTitle">Dashboard</h2>
+        <div class="top-actions">
+          <button class="icon-btn"><i data-feather="search"></i></button>
+          <button class="icon-btn"><i data-feather="bell"></i></button>
+          <button class="icon-btn"><i data-feather="settings"></i></button>
+        </div>
+      </header>
+
+      <section id="dashboardView" class="view">
+        <div class="grid">
+          <div class="card glass depth">
+            <div class="actions">
+              <button class="action-btn red"><i data-feather="graduation-cap"></i><span>Alumnos</span></button>
+              <button class="action-btn blue"><i data-feather="briefcase"></i><span>Docentes</span></button>
+              <button class="action-btn green"><i data-feather="check-square"></i><span>Control Escolar</span></button>
+              <button class="action-btn orange"><i data-feather="navigation"></i><span>ASISTENTE AI</span></button>
+            </div>
+          </div>
+
+          <div class="card glass depth">
+            <h3>Matrícula por Nivel (Barras)</h3>
+            <canvas id="barChart"></canvas>
+          </div>
+
+          <div class="card glass depth">
+            <h3>Tendencia de Asistencia (Líneas)</h3>
+            <canvas id="lineChart"></canvas>
+          </div>
+
+          <div class="card glass depth">
+            <h3>Distribución de Presupuesto (Círculos)</h3>
+            <canvas id="pieChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section id="alumnosView" class="view hidden">
+        <div class="grid">
+          <div class="card glass depth">
+            <h3>Dashboard de Alumnos</h3>
+            <canvas id="alumnosChart"></canvas>
+          </div>
+          <div class="card glass depth">
+            <h3>Gestión de Estudiantes</h3>
+            <div class="table-wrap">
+              <table class="glass-table">
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Grado</th>
+                    <th>Promedio</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="alumnosTableBody">
+                  </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="docentesView" class="view hidden">
+        <div class="grid">
+          <div class="card glass depth">
+            <h3>Dashboard de Docentes</h3>
+            <canvas id="docentesChart"></canvas>
+          </div>
+          <div class="card glass depth">
+            <h3>Gestión de Profesores</h3>
+            <div class="table-wrap">
+              <table class="glass-table">
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Materia</th>
+                    <th>Antigüedad</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="docentesTableBody">
+                  </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="controlView" class="view hidden">
+        <div class="grid">
+          <div class="card glass depth">
+            <h3>Finanzas Escolares</h3>
+            <canvas id="finanzasChart"></canvas>
+          </div>
+          <div class="card glass depth">
+            <h3>Checklist Operativo</h3>
+            <ul class="checklist">
+              <li><input type="checkbox" id="c1"><label for="c1">Pago de colegiaturas</label></li>
+              <li><input type="checkbox" id="c2"><label for="c2">Actualización de asistencias</label></li>
+              <li><input type="checkbox" id="c3"><label for="c3">Programación de exámenes</label></li>
+              <li><input type="checkbox" id="c4"><label for="c4">Mantenimiento de aulas</label></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="aiView" class="view hidden">
+        <div class="grid">
+          <div class="card glass depth ai-card">
+            <h3>ASISTENTE AI</h3>
+            <div id="aiChat" class="chat">
+              <div id="messages" class="messages"></div>
+              <form id="chatForm" class="chat-form">
+                <input id="chatInput" type="text" placeholder="Escribe una pregunta (ej. 'Resumen de asistencias de la semana')" aria-label="Mensaje" />
+                <button type="submit" class="send-btn"><i data-feather="send"></i></button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ajustesView" class="view hidden">
+        <div class="grid">
+          <div class="card glass depth ajustes-card slide-in">
+            <h3>Ajustes del Plantel</h3>
+            <form id="ajustesForm" class="form-grid">
+              <div class="field slide-in-left">
+                <label>Nombre del plantel</label>
+                <div class="input-wrap">
+                  <i data-feather="home"></i>
+                  <input id="plantelNombre" class="glass-input" type="text" placeholder="Ej. Colegio Trilingüe Efren Pazzi Mezquida" />
+                </div>
+              </div>
+              <div class="field slide-in-left">
+                <label>Dirección</label>
+                <div class="input-wrap">
+                  <i data-feather="map-pin"></i>
+                  <input id="plantelDireccion" class="glass-input" type="text" placeholder="Ej. Av. Principal 123, Col. Centro, CDMX" />
+                </div>
+              </div>
+              <div class="field slide-in-left">
+                <label>Teléfono</label>
+                <div class="input-wrap">
+                  <i data-feather="phone"></i>
+                  <input id="plantelTelefono" class="glass-input" type="tel" placeholder="Ej. +52 55 1234 5678" />
+                </div>
+              </div>
+              <div class="field slide-in-left">
+                <label>Correo institucional</label>
+                <div class="input-wrap">
+                  <i data-feather="mail"></i>
+                  <input id="plantelCorreo" class="glass-input" type="email" placeholder="Ej. contacto@colegiotrilingue.edu.mx" />
+                </div>
+              </div>
+              <div class="field slide-in-up">
+                <label>Oferta académica</label>
+                <div class="input-wrap textarea-wrap">
+                  <i data-feather="file-text"></i>
+                  <textarea id="plantelOferta" class="glass-input textarea" placeholder="Describe la oferta académica del plantel..."></textarea>
+                </div>
+              </div>
+              <button type="submit" class="save-btn">Guardar Cambios</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import "charts";
+    import "app";
+    import "ai";
+  </script>
+  <script>
+    feather.replace();
+  </script>
+</body>
+</html>
